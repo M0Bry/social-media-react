@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand: #0a66c2;
+  --color-brand-dark: #004182;
+  --color-brand-light: #eaf3fb;
+  --color-ink: #1d2226;
+  --color-muted: #5e6b74;
+  --color-line: #e3e8ec;
+  --color-canvas: #f4f2ee;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-brand) 18%, white);
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-white;
+  }
+
+  /* Base button geometry, repeated in each variant so it works with Tailwind v4. */
+  .btn,
+  .btn-primary,
+  .btn-outline,
+  .btn-ghost,
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply bg-brand px-5 py-2.5 text-white hover:bg-brand-dark;
+  }
+
+  .btn-outline {
+    @apply border border-brand px-5 py-2.5 text-brand hover:bg-brand-light;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 text-muted hover:bg-black/5 hover:text-ink;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 px-5 py-2.5 text-white hover:bg-red-700;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+  }
+
+  .hint {
+    @apply mt-1 text-xs text-muted;
+  }
+
+  .err {
+    @apply text-xs font-medium text-red-600;
+  }
+}
